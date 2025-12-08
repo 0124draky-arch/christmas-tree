@@ -37,36 +37,14 @@ export const TreeExperience: React.FC<TreeExperienceProps> = ({ isTreeForm }) =>
       <Floor />
       
       {/* Ambient Winter Magic - Gold Sparkles */}
-      <Sparkles
-        count={800}
-        scale={[30, 30, 30]}
-        size={6}
-        speed={0.3}
-        opacity={0.6}
+      <Sparkles 
+        count={500} 
+        scale={[20, 20, 20]} 
+        size={4} 
+        speed={0.4} 
+        opacity={0.5}
         color="#FFD700"
         position={[0, 5, 0]}
-      />
-      
-      {/* Additional dreamy golden particles in background */}
-      <Sparkles
-        count={300}
-        scale={[50, 40, 50]}
-        size={8}
-        speed={0.15}
-        opacity={0.3}
-        color="#FFAA00"
-        position={[0, 0, -10]}
-      />
-      
-      {/* Floating golden dust */}
-      <Sparkles
-        count={200}
-        scale={[40, 25, 40]}
-        size={3}
-        speed={0.5}
-        opacity={0.4}
-        color="#FFF4D6"
-        position={[0, 8, 5]}
       />
     </group>
   );
