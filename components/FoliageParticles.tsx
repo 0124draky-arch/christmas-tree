@@ -73,14 +73,13 @@ const FoliageMaterial = {
       vec3 emerald = vec3(0.0, 0.5, 0.25);
       vec3 gold = vec3(1.0, 0.85, 0.4);
       
-      // DIAGNOSTIC: Make color change with progress to verify shader is working
-      // When scattered (t=0), particles should turn more gold/bright
+      // More particles get the gold treatment
       float goldMix = smoothstep(0.6, 1.0, aRandom);
+      
+      // When scattered, everything is a bit brighter/magical
       float scatterBright = (1.0 - t) * 0.4;
       
-      // Add red tint when scattered to make it obvious
-      vec3 debugColor = vec3(1.0 - t, 0.0, 0.0); // Red when scattered
-      vColor = mix(emerald, gold, goldMix * 0.6 * t + scatterBright) + debugColor * 0.3;
+      vColor = mix(emerald, gold, goldMix * 0.6 * t + scatterBright);
     }
   `,
   fragmentShader: `
@@ -146,9 +145,9 @@ export const FoliageParticles: React.FC<FoliageProps> = ({ isTreeForm, count }) 
   const { positions, scatterPositions, randoms } = useMemo(() => {
     const safeCount = count + 2000;
     // fillVolume = true so it looks "filled" inside
-    const treePos = generateTreePositions(safeCount, 6, 3.2, true); 
-    // MASSIVE Scatter Radius to fill the entire screen space
-    const scatterPos = generateScatterPositions(safeCount, 45); 
+    const treePos = generateTreePositions(safeCount, 6, 3.2, true);
+    // Reduced scatter radius for better visibility
+    const scatterPos = generateScatterPositions(safeCount, 15);
     const rands = new Float32Array(safeCount);
     
     for(let i=0; i<safeCount; i++) rands[i] = Math.random();

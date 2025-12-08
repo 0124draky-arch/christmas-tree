@@ -33,9 +33,9 @@ const OrnamentGroup: React.FC<OrnamentGroupProps> = ({
   // Pre-calculate positions
   const data = useMemo(() => {
     // Tighter clustering for tree, fillVolume allows inner placement
-    const treePos = generateTreePositions(count, 5.8, 2.6, fillVolume); 
-    // Increased Scatter Radius to 40 to really fill the void
-    const scatterPos = generateScatterPositions(count, 40); 
+    const treePos = generateTreePositions(count, 5.8, 2.6, fillVolume);
+    // Reduced scatter radius for better visibility
+    const scatterPos = generateScatterPositions(count, 12);
     const rotations = new Float32Array(count * 3);
     const randoms = new Float32Array(count);
     

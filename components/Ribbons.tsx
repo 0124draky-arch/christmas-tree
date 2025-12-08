@@ -16,8 +16,8 @@ export const Ribbons: React.FC<RibbonsProps> = ({ isTreeForm }) => {
   const data = useMemo(() => {
     // Generate spiral path
     const { positions: treePos, rotations: treeRot } = generateSpiralPositions(count, 7.0, 3.8, 5);
-    // Huge scatter radius for ribbons too
-    const scatterPos = generateScatterPositions(count, 35);
+    // Reduced scatter radius for better visibility
+    const scatterPos = generateScatterPositions(count, 10);
     
     const randoms = new Float32Array(count);
     for(let i=0; i<count; i++) randoms[i] = Math.random();
