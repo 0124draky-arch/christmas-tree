@@ -24,7 +24,7 @@ const CameraController: React.FC<{ isTreeForm: boolean }> = ({ isTreeForm }) => 
   const previousState = useRef(isTreeForm);
   const transitionStartTime = useRef(0);
   const transitionDuration = 1.5; // seconds
-  const startDistance = useRef(16); // Store the distance at transition start
+  const startDistance = useRef(19); // Store the distance at transition start
   
   useEffect(() => {
     // Detect state change
@@ -53,7 +53,7 @@ const CameraController: React.FC<{ isTreeForm: boolean }> = ({ isTreeForm }) => 
       
       if (progress < 1) {
         // During transition, smoothly move camera to target distance
-        const targetDistance = isTreeForm ? 16 : 12; // Tree: 16, Scattered: 12
+        const targetDistance = isTreeForm ? 19 : 12; // Tree: 19, Scattered: 12
         const currentDistance = controlsRef.current.getDistance();
         
         // Smooth interpolation
@@ -107,7 +107,7 @@ const App: React.FC = () => {
     <AppContext.Provider value={{ isTreeForm, toggleForm }}>
       <div className="relative w-full h-screen bg-[#020502]">
         <Canvas gl={{ antialias: false, toneMappingExposure: 1.6 }} dpr={[1, 2]}>
-          <PerspectiveCamera makeDefault position={[0, 2, 16]} fov={45} />
+          <PerspectiveCamera makeDefault position={[0, 2, 19]} fov={45} />
           <CameraController isTreeForm={isTreeForm} />
           
           <color attach="background" args={['#0a0a05']} />
