@@ -96,15 +96,14 @@ const OrnamentGroup: React.FC<OrnamentGroupProps> = ({
     return new THREE.BoxGeometry(1,1,1);
   }, [type]);
 
-  // Luxury Metallic Material - Increased brightness
+  // Luxury Metallic Material
   const material = useMemo(() => new THREE.MeshStandardMaterial({
     color: color,
     roughness: roughness, 
     metalness: 1.0, 
     emissive: color,
-    // Base intensity increased significantly
-    emissiveIntensity: 0.4 + emissiveBoost,
-    envMapIntensity: 3.0, 
+    emissiveIntensity: 0.2 + emissiveBoost,
+    envMapIntensity: 2.0, 
   }), [color, emissiveBoost, roughness]);
 
   return (
@@ -123,12 +122,12 @@ export const Ornaments: React.FC<{ isTreeForm: boolean }> = ({ isTreeForm }) => 
         color="#FFD700" 
         scale={0.3} 
         weight={3.0} 
-        emissiveBoost={0.6}
+        emissiveBoost={0.5}
         roughness={0.05}
         fillVolume={false} 
       />
 
-      {/* Red Velvet Gifts - Brighter Red */}
+      {/* Red Velvet Gifts */}
       <OrnamentGroup 
         isTreeForm={isTreeForm} 
         type="box" 
@@ -136,11 +135,11 @@ export const Ornaments: React.FC<{ isTreeForm: boolean }> = ({ isTreeForm }) => 
         color="#990000" 
         scale={0.35} 
         weight={3.5} 
-        emissiveBoost={0.2}
+        emissiveBoost={0.15}
         fillVolume={true}
       />
 
-      {/* Amethyst (Purple) Gifts - Brighter Purple */}
+      {/* Amethyst (Purple) Gifts */}
       <OrnamentGroup 
         isTreeForm={isTreeForm} 
         type="box" 
@@ -148,11 +147,11 @@ export const Ornaments: React.FC<{ isTreeForm: boolean }> = ({ isTreeForm }) => 
         color="#8A2BE2" 
         scale={0.3} 
         weight={3.2} 
-        emissiveBoost={0.3}
+        emissiveBoost={0.2}
         fillVolume={true}
       />
 
-      {/* Sapphire (Blue) Spheres - Lighter Blue for Glow */}
+      {/* Sapphire (Blue) Spheres */}
       <OrnamentGroup 
         isTreeForm={isTreeForm} 
         type="sphere" 
@@ -160,7 +159,7 @@ export const Ornaments: React.FC<{ isTreeForm: boolean }> = ({ isTreeForm }) => 
         color="#0066CC" 
         scale={0.25} 
         weight={1.6} 
-        emissiveBoost={0.3}
+        emissiveBoost={0.2}
         roughness={0.02}
         fillVolume={true}
       />
@@ -173,6 +172,7 @@ export const Ornaments: React.FC<{ isTreeForm: boolean }> = ({ isTreeForm }) => 
         color="#006622" 
         scale={0.22} 
         weight={1.5}
+        emissiveBoost={0}
         fillVolume={true} 
       />
 
@@ -184,43 +184,46 @@ export const Ornaments: React.FC<{ isTreeForm: boolean }> = ({ isTreeForm }) => 
         color="#E0BFB8" 
         scale={0.2} 
         weight={1.3} 
+        emissiveBoost={0}
         roughness={0.1}
         fillVolume={true} 
       />
 
-      {/* Silver Reflectors */}
+      {/* Silver Reflectors - Consistent brightness with emissive */}
       <OrnamentGroup 
         isTreeForm={isTreeForm} 
         type="sphere" 
         count={80} 
-        color="#FFFFFF" 
+        color="#AAAAAA"
         scale={0.18} 
         weight={1.2} 
-        emissiveBoost={0.4}
+        emissiveBoost={0.3}
+        roughness={0.08}
         fillVolume={true}
       />
 
-      {/* Magic Stars/Lights */}
+      {/* Magic Stars/Lights - Consistent brightness */}
        <OrnamentGroup 
         isTreeForm={isTreeForm} 
         type="star" 
-        count={400} 
-        color="#FFFFEE" 
+        count={200}
+        color="#FFEEAA"
         scale={0.08} 
         weight={0.5} 
-        emissiveBoost={2.5}
+        emissiveBoost={1.0}
         fillVolume={true}
       />
       
-      {/* Diamonds */}
+      {/* Diamonds - Consistent brightness with emissive */}
       <OrnamentGroup 
         isTreeForm={isTreeForm} 
         type="diamond" 
         count={50} 
-        color="#FFFFFF" 
+        color="#BBBBBB"
         scale={0.15} 
         weight={0.8} 
-        emissiveBoost={1.0} 
+        emissiveBoost={0.4}
+        roughness={0.05}
         fillVolume={false}
       />
     </group>
