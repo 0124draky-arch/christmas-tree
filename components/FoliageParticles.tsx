@@ -18,7 +18,6 @@ const FoliageMaterial = {
     attribute vec3 aScatterPos;
     attribute float aRandom;
     
-    varying vec2 vUv;
     varying float vAlpha;
     varying vec3 vColor;
 
@@ -28,20 +27,25 @@ const FoliageMaterial = {
     }
 
     void main() {
-      vUv = uv;
-      
       // Interpolate positions
       float t = easeInOutCubic(uProgress);
+      
+      // TEST: Log the progress value by affecting color
+      // If t changes, we'll see color change
       vec3 finalPos = mix(aScatterPos, aTreePos, t);
       
-      // Add breathing/floating effect
-      // Increased noise when scattered to break up shape
-      float noiseAmp = mix(5.0, 0.1, t); 
-      float breath = sin(uTime * 1.5 + aRandom * 10.0) * noiseAmp;
-      finalPos += normal * breath * (1.0 - t * 0.5); 
+      // DIAGNOSTIC: Uncomment to force scatter position
+      // if (uProgress < 0.5) {
+      //   finalPos = aScatterPos;
+      // }
       
-      // Extra chaos when scattered to destroy silhouette
-      // This pushes particles around randomly when uProgress is low
+      // Add breathing/floating effect
+      float noiseAmp = mix(5.0, 0.1, t);
+      float breath = sin(uTime * 1.5 + aRandom * 10.0) * noiseAmp;
+      vec3 pseudoNormal = normalize(finalPos + vec3(0.001));
+      finalPos += pseudoNormal * breath * (1.0 - t * 0.5);
+      
+      // Extra chaos when scattered
       vec3 chaos = vec3(
           sin(aRandom * 100.0 + uTime),
           cos(aRandom * 50.0 + uTime),
@@ -53,6 +57,7 @@ const FoliageMaterial = {
       float spiral = sin(finalPos.y * 3.0 + uTime * 2.0) * (1.0 - t) * 0.5;
       finalPos.x += spiral;
 
+      // CRITICAL: Use finalPos in modelViewMatrix transformation
       vec4 mvPosition = modelViewMatrix * vec4(finalPos, 1.0);
       
       // Size attenuation
@@ -65,17 +70,17 @@ const FoliageMaterial = {
       vAlpha = 0.8 + 0.2 * sin(uTime * 3.0 + aRandom * 100.0);
       
       // Color mixing: Rich Emerald to Bright Gold
-      // Brighter base emerald
-      vec3 emerald = vec3(0.0, 0.5, 0.25); 
+      vec3 emerald = vec3(0.0, 0.5, 0.25);
       vec3 gold = vec3(1.0, 0.85, 0.4);
       
-      // More particles get the gold treatment
+      // DIAGNOSTIC: Make color change with progress to verify shader is working
+      // When scattered (t=0), particles should turn more gold/bright
       float goldMix = smoothstep(0.6, 1.0, aRandom);
-      
-      // When scattered, everything is a bit brighter/magical
       float scatterBright = (1.0 - t) * 0.4;
       
-      vColor = mix(emerald, gold, goldMix * 0.6 * t + scatterBright); 
+      // Add red tint when scattered to make it obvious
+      vec3 debugColor = vec3(1.0 - t, 0.0, 0.0); // Red when scattered
+      vColor = mix(emerald, gold, goldMix * 0.6 * t + scatterBright) + debugColor * 0.3;
     }
   `,
   fragmentShader: `
@@ -113,6 +118,7 @@ export const FoliageParticles: React.FC<FoliageProps> = ({ isTreeForm, count }) 
 
   useLayoutEffect(() => {
     targetProgress.current = isTreeForm ? 1 : 0;
+    console.log('FoliageParticles: isTreeForm changed to', isTreeForm, 'targetProgress:', targetProgress.current);
   }, [isTreeForm]);
 
   useFrame((state, delta) => {
@@ -129,6 +135,11 @@ export const FoliageParticles: React.FC<FoliageProps> = ({ isTreeForm, count }) 
       );
       
       shaderRef.current.uniforms.uProgress.value = progress.current;
+      
+      // Debug log every 60 frames
+      if (Math.floor(state.clock.elapsedTime * 60) % 60 === 0) {
+        console.log('FoliageParticles progress:', progress.current.toFixed(3), 'target:', targetProgress.current);
+      }
     }
   });
 
@@ -176,18 +187,27 @@ export const FoliageParticles: React.FC<FoliageProps> = ({ isTreeForm, count }) 
           array={randoms}
           itemSize={1}
         />
+        <bufferAttribute
+          attach="attributes-normal"
+          count={positions.length / 3}
+          array={new Float32Array(positions.length).fill(0)}
+          itemSize={3}
+        />
       </bufferGeometry>
       <shaderMaterial
         ref={shaderRef}
-        vertexShader={FoliageMaterial.vertexShader}
-        fragmentShader={FoliageMaterial.fragmentShader}
-        transparent
-        depthWrite={false}
-        blending={THREE.AdditiveBlending}
-        uniforms={{
-          uTime: { value: 0 },
-          uProgress: { value: 1 }
-        }}
+        attach="material"
+        args={[{
+          vertexShader: FoliageMaterial.vertexShader,
+          fragmentShader: FoliageMaterial.fragmentShader,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          uniforms: {
+            uTime: { value: 0 },
+            uProgress: { value: 1 }
+          }
+        }]}
       />
     </points>
   );
